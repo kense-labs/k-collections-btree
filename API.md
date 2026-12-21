@@ -3,8 +3,18 @@
 建议导入名为 `collections_btree`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-seek_ge(input, options) -> Result
-btree_diagnostic(error) -> Diagnostic
+put(t, key, value) -> i64
+get(t, key, out) -> bool
+contains(t, key) -> bool
+erase(t, key) -> i64
+seek_ge(t, key, out) -> i64
+min_pair(t, out) -> bool
+max_pair(t, out) -> bool
+entries(t, out)
+len(t) -> i64
+is_empty(t) -> bool
+clear(t)
+btree_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

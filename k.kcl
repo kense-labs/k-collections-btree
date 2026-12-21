@@ -1,6 +1,6 @@
 package {
     name = "collections_btree"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0088 K 多路搜索树 (基础库 / 集合与索引)"

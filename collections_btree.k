@@ -171,3 +171,37 @@ inline fn entries(t: Tree&, out: Pair[>..]&) {
         id = t.nodes[id].next;
     }
 }
+inline fn get(t: Tree&, key: i64, out: i64&) -> bool {
+    var p = Pair { .. };
+    if seek_ge(t, key, p) == 0 && p.key == key { out = p.value; return true; }
+    return false;
+}
+inline fn contains(t: Tree&, key: i64) -> bool {
+    var p = Pair { .. };
+    return seek_ge(t, key, p) == 0 && p.key == key;
+}
+inline fn min_pair(t: Tree&, out: Pair&) -> bool {
+    var id = t.root;
+    let nlen = t.nodes.len;
+    if id < 0 || id >= nlen { return false; }
+    while id >= 0 && id < nlen && !t.nodes[id].leaf { id = t.nodes[id].items[0].value; }
+    if id < 0 || id >= nlen || t.nodes[id].n <= 0 { return false; }
+    out = t.nodes[id].items[0];
+    return true;
+}
+inline fn max_pair(t: Tree&, out: Pair&) -> bool {
+    var id = t.root;
+    let nlen = t.nodes.len;
+    if id < 0 || id >= nlen { return false; }
+    while id >= 0 && id < nlen && !t.nodes[id].leaf {
+        let n = t.nodes[id].n;
+        if n <= 0 { return false; }
+        id = t.nodes[id].items[(n - 1) & 7].value;
+    }
+    if id < 0 || id >= nlen || t.nodes[id].n <= 0 { return false; }
+    out = t.nodes[id].items[(t.nodes[id].n - 1) & 7];
+    return true;
+}
+inline fn len(t: Tree&) -> i64 { return t.size; }
+inline fn is_empty(t: Tree&) -> bool { return t.size == 0; }
+inline fn clear(t: Tree&) { t.root = -1; t.free = -1; t.size = 0; t.nodes = []; }
